@@ -1,0 +1,100 @@
+<div class="container mx-auto p-6 max-w-4xl">
+  <h1 class="text-4xl font-bold text-gray-800 mb-8">Il tuo Carrello</h1>
+
+  @if (cartService.cartItems().length === 0) {
+    <div class="bg-white p-10 rounded-2xl shadow-sm text-center">
+      <p class="text-gray-500 text-xl mb-6">Il tuo carrello è vuoto...</p>
+      <a routerLink="/menu" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+        Vai al Menù
+      </a>
+    </div>
+  } @else {
+    
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+      <div class="hidden sm:grid grid-cols-12 gap-4 p-4 bg-gray-50 border-b border-gray-100 font-semibold text-gray-600">
+        <div class="col-span-6">Prodotto</div>
+        <div class="col-span-3 text-center">Quantità</div>
+        <div class="col-span-3 text-right">Totale</div>
+      </div>
+
+      @for (item of cartService.cartItems(); track item.pizza.id) {
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 p-4 border-b border-gray-100 items-center">
+          
+          <div class="col-span-6 flex items-center space-x-4">
+            <img [src]="item.pizza.image" [alt]="item.pizza.name" class="w-16 h-16 object-cover rounded-lg shadow-sm">
+            <div>
+              <h2 class="font-bold text-gray-800">{{ item.pizza.name }}</h2>
+              <p class="text-sm text-gray-500">{{ item.pizza.price | currency:'EUR' }}</p>
+            </div>
+          </div>
+
+          <div class="col-span-3 flex justify-center items-center space-x-3">
+            <button (click)="cartService.decreaseQuantity(item.pizza.id)" 
+                    class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold flex items-center justify-center transition-colors">
+              -
+            </button>
+            <span class="font-bold w-4 text-center">{{ item.quantity }}</span>
+            <button (click)="cartService.addToCart(item.pizza)" 
+                    class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold flex items-center justify-center transition-colors">
+              +
+            </button>
+          </div>
+
+          <div class="col-span-3 flex justify-between sm:justify-end items-center space-x-4">
+            <span class="font-bold text-red-500 text-lg">
+              {{ item.pizza.price * item.quantity | currency:'EUR' }}
+            </span>
+            <button (click)="cartService.removeItem(item.pizza.id)" class="text-gray-400 hover:text-red-500 transition-colors" title="Rimuovi">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      }
+
+      <div class="p-6 bg-gray-50 flex flex-col sm:flex-row justify-between items-center">
+        <button routerLink="/menu" class="text-gray-600 hover:text-red-500 font-medium mb-4 sm:mb-0 transition-colors">
+          &larr; Torna al menù
+        </button>
+        
+        <div class="flex items-center space-x-6">
+          <div class="text-right">
+            <p class="text-sm text-gray-500">Totale Ordine:</p>
+            <p class="text-3xl font-bold text-gray-800">{{ cartService.totalPrice() | currency:'EUR' }}</p>
+          </div>
+          <button (click)="checkout()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all transform hover:scale-105">
+            Procedi al Pagamento
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+@if (showModal) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+    
+    <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center transform scale-100 animate-fade-in-up">
+      
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      
+      <h2 class="text-3xl font-bold text-gray-800 mb-3">Ordine Confermato!</h2>
+      <p class="text-gray-600 text-lg mb-8">
+        Grazie per il tuo acquisto! Le tue pizze sono già in preparazione e arriveranno caldissime.
+      </p>
+      
+      <button 
+        (click)="closeModal()" 
+        class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-6 rounded-xl transition-colors text-lg shadow-md">
+        Torna al Menù
+      </button>
+
+    </div>
+  </div>
+}

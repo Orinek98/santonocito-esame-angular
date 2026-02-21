@@ -1,0 +1,67 @@
+<div class="container mx-auto p-6 max-w-5xl mt-8">
+
+  <a routerLink="/menu"
+    class="inline-flex items-center text-gray-600 hover:text-red-500 font-medium mb-8 transition-colors">
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+    </svg>
+    Torna al Menù
+  </a>
+
+  @if (isLoading()) {
+  <div class="flex justify-center items-center py-20">
+    <p class="text-gray-500 text-2xl font-medium animate-pulse">Sfornando i dettagli...</p>
+  </div>
+  } @else if (pizza(); as p) {
+  <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+
+    <div class="md:w-1/2">
+      <img [src]="p.image" [alt]="p.name" class="w-full h-full object-cover min-h-[300px]">
+    </div>
+
+    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">{{ p.name }}</h1>
+      <p class="text-gray-600 text-lg mb-10 leading-relaxed">{{ p.description }}</p>
+
+      <div class="flex items-center justify-between mt-auto">
+        <span class="text-4xl font-black text-red-500">{{ p.price | currency:'EUR' }}</span>
+
+        <div class="h-14"> @if (cartService.getItemQuantity(p.id) === 0) {
+
+          <button (click)="cartService.addToCart(p)"
+            class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-8 rounded-xl shadow-md transition-all transform hover:scale-105 active:scale-95 h-full flex items-center">
+            Aggiungi al carrello
+          </button>
+
+          } @else {
+
+          <div class="flex items-center space-x-4 bg-gray-50 p-2 rounded-xl border border-gray-200 h-full">
+
+            <button (click)="cartService.decreaseQuantity(p.id)"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white text-red-500 text-xl font-bold shadow-sm hover:bg-red-50 transition-colors active:scale-95">
+              -
+            </button>
+
+            <span class="font-bold w-8 text-center text-xl text-gray-800">
+              {{ cartService.getItemQuantity(p.id) }}
+            </span>
+
+            <button (click)="cartService.addToCart(p)"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-red-500 text-white text-xl font-bold shadow-sm hover:bg-red-600 transition-colors active:scale-95">
+              +
+            </button>
+
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+  } @else {
+  <div class="text-center py-20">
+    <h2 class="text-3xl text-gray-800 font-bold">Pizza non trovata!</h2>
+  </div>
+  }
+
+</div>

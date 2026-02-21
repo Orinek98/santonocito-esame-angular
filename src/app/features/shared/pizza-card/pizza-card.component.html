@@ -1,0 +1,49 @@
+<div
+    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+
+    <a [routerLink]="['/pizza', pizza.id]" [state]="{ pizzaData: pizza }" class="cursor-pointer">
+        <img [src]="pizza.image" [alt]="pizza.name"
+            class="w-full h-48 object-cover hover:opacity-90 transition-opacity">
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <a [routerLink]="['/pizza', pizza.id]" [state]="{ pizzaData: pizza }"
+            class="hover:text-red-500 transition-colors cursor-pointer">
+            <h2 class="text-xl font-bold text-gray-800">{{ pizza.name }}</h2>
+        </a>
+        <p class="text-gray-600 text-sm mt-2 flex-grow">{{ pizza.description }}</p>
+
+        <div class="flex justify-between items-center mt-4 pt-4 border-t border-gray-100">
+            <p class="text-red-500 font-bold text-xl">{{ pizza.price | currency:'EUR' }}</p>
+
+            <div class="h-10"> @if (cartService.getItemQuantity(pizza.id) === 0) {
+
+                <button (click)="cartService.addToCart(pizza)"
+                    class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-sm active:scale-95 h-full">
+                    Aggiungi
+                </button>
+
+                } @else {
+
+                <div class="flex items-center space-x-2 bg-gray-50 p-1 rounded-lg border border-gray-200 h-full">
+
+                    <button (click)="cartService.decreaseQuantity(pizza.id)"
+                        class="w-8 h-8 flex items-center justify-center rounded-md bg-white text-red-500 font-bold shadow-sm hover:bg-red-50 transition-colors active:scale-95">
+                        -
+                    </button>
+
+                    <span class="font-bold w-6 text-center text-gray-800">
+                        {{ cartService.getItemQuantity(pizza.id) }}
+                    </span>
+
+                    <button (click)="cartService.addToCart(pizza)"
+                        class="w-8 h-8 flex items-center justify-center rounded-md bg-red-500 text-white font-bold shadow-sm hover:bg-red-600 transition-colors active:scale-95">
+                        +
+                    </button>
+
+                </div>
+
+                }
+            </div>
+        </div>
+    </div>
+</div>

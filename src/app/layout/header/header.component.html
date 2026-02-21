@@ -1,0 +1,27 @@
+<header class="bg-gray-800 text-white p-4 flex items-center">
+    <a routerLink="/" class="flex">
+        <img src="assets/logo.jpeg" alt="Logo" class="w-12 h-12 mr-4">
+        <h1 class="text-white text-2xl font-bold self-center">Menù Pizza</h1>
+    </a>
+    <nav class="flex space-x-6 ml-12">
+        <a routerLink="/" routerLinkActive="font-bold border-b-2 border-gray-200"
+            [routerLinkActiveOptions]="{exact: true}" class="text-gray-200 hover:text-gray-400 transition-colors py-2">
+            Home
+        </a>
+
+        <a routerLink="/menu" routerLinkActive="font-bold border-b-2 border-gray-200"
+            class="text-gray-200 hover:text-gray-400 transition-colors py-2">
+            Menù
+        </a>
+
+        <a routerLink="/cart" routerLinkActive="font-bold border-b-2 border-gray-200"
+            class="relative text-gray-200 hover:text-gray-400 transition-colors py-2">
+            Carrello
+            @if (cartItems() > 0) {
+            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
+                {{ cartItems() }}
+            </span>
+            }
+        </a>
+    </nav>
+</header>
